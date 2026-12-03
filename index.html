@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Ajar! 🎂✨ | 8th December</title>
+
+  <!-- Crisp Playful & Romantic Typography matching wishhappybdayto.me -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-pastel-1: #fff0f6;
+      --bg-pastel-2: #ffe3ec;
+      --bg-pastel-3: #f3e8ff;
+      --pink-primary: #ff4d8d;
+      --pink-deep: #d61f69;
+      --gold-accent: #f59e0b;
+      --ink-dark: #2d142c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #fff0f6 0%, #ffe5ec 45%, #f5ebff 100%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      transition: background 0.9s ease, color 0.9s ease;
+    }
+
+    /* Grand Finale Night Sky Mode for Screen 8 */
+    body.finale-mode {
+      background: radial-gradient(circle at top, #2c0b38 0%, #16051e 60%, #0b0210 100%);
+      color: #fff5f8;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Global Confetti & Fireworks Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Floating Ambient Pastel Shapes */
+    #ambientLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -35px;
+      animation: floatAmbient linear infinite;
+      opacity: 0.55;
+    }
+
+    @keyframes floatAmbient {
+      0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.15); opacity: 0; }
+    }
+
+    /* Tactile Card Surface (wishhappybdayto.me style) */
+    .card-surface {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 22px 48px rgba(214, 31, 105, 0.14), 0 4px 14px rgba(45, 20, 44, 0.06);
+      transition: all 0.5s ease;
+    }
+
+    body.finale-mode .card-surface {
+      background: rgba(36, 11, 46, 0.78);
+      border: 1.5px solid rgba(255, 133, 179, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(255, 77, 141, 0.15);
+    }
+
+    /* Springy Tactile Pill Buttons */
+    .btn-pill-pink {
+      background: linear-gradient(135deg, #ff4d8d 0%, #ff75a0 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.45);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+
+    .btn-pill-pink:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(255, 77, 141, 0.48);
+    }
+
+    .btn-pill-pink:active {
+      transform: scale(0.95);
+    }
+
+    .btn-pill-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #2d142c;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.32), inset 0 2px 2px rgba(255, 255, 255, 0.6);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+
+    .btn-pill-gold:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.45);
+    }
+
+    .btn-pill-gold:active {
+      transform: scale(0.95);
+    }
+
+    /* Screen Transitions */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      z-index: 10;
+    }
+
+    .screen.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ==================== SCREEN 1: 3D SEALED ENVELOPE ==================== */
+    .envelope-wrapper {
+      position: relative;
+      width: min(290px, 82vw);
+      height: 196px;
+      margin: 0 auto;
+      cursor: pointer;
+      perspective: 1000px;
+      animation: envelopeFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #ff85b3, #ff5c97);
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(214, 31, 105, 0.3);
+      overflow: hidden;
+    }
+
+    /* Inside Letter Preview Card */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      height: 155px;
+      background: #fffdf9;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    .envelope-wrapper.opened .envelope-letter-peek {
+      transform: translateY(-68px);
+    }
+
+    /* Envelope Pocket Flaps */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ff70a6 50%, transparent 50.5%),
+                  linear-gradient(225deg, #ff70a6 50%, transparent 50.5%);
+      border-radius: 18px;
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 112px;
+      background: linear-gradient(180deg, #ff5c97, #e6397a);
+      clip-path: polygon(0 100%, 50% 12%, 100% 100%);
+      border-radius: 0 0 18px 18px;
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 115px;
+      background: linear-gradient(180deg, #ff99c2, #ff66a1);
+      clip-path: polygon(0 0, 100% 0, 50% 95%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-radius: 18px 18px 0 0;
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde047, #d97706);
+      border: 3px solid #fef08a;
+      box-shadow: 0 8px 18px rgba(180, 83, 9, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #451a03;
+      font-weight: 800;
+      font-size: 11px;
+      line-height: 1.05;
+      z-index: 5;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.4);
+    }
+
+    /* ==================== SCREEN 2: WISH CARD STACK ==================== */
+    .wish-carousel-card {
+      background: linear-gradient(145deg, #fff5f8, #ffffff);
+      border: 2px solid #fbcfe8;
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 30px rgba(236, 72, 153, 0.12);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+
+    .wish-pop-anim {
+      animation: cardBounceIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes cardBounceIn {
+      0% { transform: scale(0.9) translateY(10px); opacity: 0.4; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* ==================== SCREEN 3: INTERACTIVE 5-CANDLE CAKE ==================== */
+    .cake-container {
+      position: relative;
+      width: min(280px, 84vw);
+      height: 255px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .candles-group {
+      display: flex;
+      gap: 18px;
+      margin-bottom: -3px;
+      z-index: 10;
+    }
+
+    .candle-unit {
+      position: relative;
+      width: 12px;
+      height: 44px;
+      border-radius: 5px;
+      background: repeating-linear-gradient(45deg, #ffffff, #ffffff 5px, #ff70a6 5px, #ff70a6 10px);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .candle-unit:hover {
+      transform: scale(1.12);
+    }
+
+    .candle-wick {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 6px;
+      background: #4a2511;
+    }
+
+    .candle-flame {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 21px;
+      border-radius: 50% 50% 35% 35%;
+      background: radial-gradient(ellipse at bottom, #ffffff 10%, #fde047 50%, #f97316 90%, transparent 100%);
+      box-shadow: 0 0 14px #fbbf24, 0 0 26px #fb7185;
+      animation: flameDance 0.18s infinite alternate ease-in-out;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      pointer-events: none;
+    }
+
+    @keyframes flameDance {
+      0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.08, 0.92) rotate(3deg); }
+    }
+
+    .candle-smoke {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.7);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candle-smoke.puff {
+      animation: smokeDrift 1.4s ease-out forwards;
+    }
+
+    @keyframes smokeDrift {
+      0% { opacity: 0.9; transform: translate(-50%, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(-20%, -46px) scale(2.3); }
+    }
+
+    .cake-layer-top {
+      width: 176px;
+      max-width: 68%;
+      height: 62px;
+      background: linear-gradient(180deg, #ffb3c6 0%, #ff758f 100%);
+      border-radius: 18px 18px 6px 6px;
+      position: relative;
+      z-index: 6;
+      box-shadow: inset 0 -6px 12px rgba(190, 24, 93, 0.18);
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cake-layer-bottom {
+      width: 236px;
+      max-width: 90%;
+      height: 76px;
+      background: linear-gradient(180deg, #ff8fab 0%, #fb6f92 100%);
+      border-radius: 18px 18px 8px 8px;
+      margin-top: -3px;
+      position: relative;
+      z-index: 5;
+      box-shadow: inset 0 -8px 14px rgba(190, 24, 93, 0.22);
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cream-drip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: #fff9fb;
+      border-radius: 18px 18px 10px 10px;
+    }
+
+    .cream-drip::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 12px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff9fb;
+      box-shadow: 28px 2px 0 #fff9fb, 56px -1px 0 #fff9fb, 84px 3px 0 #fff9fb, 112px 0 0 #fff9fb, 138px 2px 0 #fff9fb;
+    }
+
+    .cake-layer-bottom .cream-drip::after {
+      box-shadow: 28px 2px 0 #fff9fb, 56px -1px 0 #fff9fb, 84px 3px 0 #fff9fb, 112px 0 0 #fff9fb, 140px 2px 0 #fff9fb, 168px -1px 0 #fff9fb, 196px 2px 0 #fff9fb;
+    }
+
+    .cake-stand {
+      width: 268px;
+      max-width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fcd34d, #fef08a, #f59e0b);
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.25);
+      z-index: 4;
+    }
+
+    /* Animated Slicing Knife & Separated Slice */
+    .slicing-knife {
+      position: absolute;
+      top: 10px;
+      right: -15px;
+      font-size: 2.7rem;
+      opacity: 0;
+      transform: rotate(-35deg) translate(20px, -20px);
+      transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .slicing-knife.cut-action {
+      opacity: 1;
+      transform: rotate(-10deg) translate(-105px, 75px);
+    }
+
+    .cake-sliced .cake-layer-top {
+      transform: translateX(-10px) rotate(-1.5deg);
+    }
+
+    .cake-sliced .cake-layer-bottom {
+      transform: translateX(8px);
+    }
+
+    .served-slice-plate {
+      position: absolute;
+      bottom: 8px;
+      right: 0;
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
+      border-radius: 18px;
+      padding: 6px 10px;
+      box-shadow: 0 10px 22px rgba(219, 39, 119, 0.22);
+      opacity: 0;
+      transform: scale(0.3) translateY(20px);
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 22;
+    }
+
+    .cake-sliced .served-slice-plate {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* ==================== SCREEN 4: BALLOON POP ARENA ==================== */
+    #balloonSky {
+      position: relative;
+      width: 100%;
+      height: clamp(270px, 46vh, 340px);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #fce7f3 100%);
+      border: 2px solid #fbcfe8;
+      overflow: hidden;
+    }
+
+    .sky-balloon {
+      position: absolute;
+      bottom: -85px;
+      width: 58px;
+      height: 72px;
+      border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: inset -7px -9px 14px rgba(0,0,0,0.16), inset 7px 7px 14px rgba(255,255,255,0.6), 0 8px 18px rgba(0,0,0,0.14);
+      animation: balloonFloatUp linear forwards;
+      transition: transform 0.12s ease;
+    }
+
+    .sky-balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      width: 1.5px;
+      height: 22px;
+      background: rgba(100, 116, 139, 0.55);
+    }
+
+    .sky-balloon:active {
+      transform: scale(1.22);
+    }
+
+    @keyframes balloonFloatUp {
+      0% { transform: translateY(0) translateX(0) rotate(-3deg); }
+      50% { transform: translateY(-215px) translateX(14px) rotate(4deg); }
+      100% { transform: translateY(-450px) translateX(-10px) rotate(-3deg); }
+    }
+
+    /* ==================== SCREEN 5: MYSTERY GIFT BOXES ==================== */
+    .gift-box-tile {
+      background: linear-gradient(145deg, #fff1f2, #ffe4e6);
+      border: 2px solid #fda4af;
+      border-radius: 20px;
+      min-height: 118px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease;
+      box-shadow: 0 8px 18px rgba(244, 63, 94, 0.12);
+    }
+
+    .gift-box-tile:hover:not(.unwrapped) {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(244, 63, 94, 0.22);
+    }
+
+    .gift-box-tile.shaking {
+      animation: giftWiggle 0.42s ease-in-out;
+    }
+
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1.05); }
+      25% { transform: rotate(-8deg) scale(1.08); }
+      50% { transform: rotate(8deg) scale(1.08); }
+      75% { transform: rotate(-5deg) scale(1.06); }
+    }
+
+    .gift-box-tile.unwrapped {
+      background: linear-gradient(145deg, #fefce8, #fffbeb);
+      border-color: #fbbf24;
+      cursor: default;
+      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.2);
+    }
+
+    /* ==================== SCREEN 6: CATCHER CANVAS ==================== */
+    #catcherCanvas {
+      width: 100%;
+      height: clamp(270px, 46vh, 335px);
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 65%, #fbcfe8 100%);
+      border: 2px solid #f9a8d4;
+      touch-action: none;
+      display: block;
+    }
+
+    /* ==================== SCREEN 7: DO YOU LOVE ARSAM? PLAYFUL ARENA ==================== */
+    .love-choice-arena {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #fff5f8, #fdf2f8);
+      border: 2px dashed #f9a8d4;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    #noLoveBtn {
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      z-index: 20;
+    }
+
+    #yesLoveBtn {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      z-index: 15;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen">
+
+  <!-- Ambient Floating Pastel Hearts -->
+  <div id="ambientLayer"></div>
+
+  <!-- Global Party Popper Confetti & Fireworks Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- User's Exact Background Birthday Track -->
+  <audio id="bgMusic" src="bithday.mp3" loop preload="auto"></audio>
+
+  <!-- Top Compact Header Bar -->
+  <header class="relative z-30 w-full max-w-2xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 pb-1.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur border border-pink-200 shadow-sm shrink-0">
+      <span class="text-sm sm:text-base">🎂</span>
+      <span class="text-[11px] sm:text-xs font-bold text-pink-600 tracking-wide">Ajar • 8 Dec</span>
+      <span class="text-[10px] sm:text-[11px] text-slate-400 font-semibold" id="stepCounterPill">1 / 8</span>
+    </div>
+
+    <!-- Step Progress Dots -->
+    <div class="hidden sm:flex items-center gap-1.5" id="navDots"></div>
+
+    <!-- Compact Pill Music Toggle & Party Popper -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button onclick="triggerConfettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 55); playSparkleChime();" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-white/85 hover:bg-white border border-pink-200 text-[11px] sm:text-xs font-bold text-pink-600 shadow-sm active:scale-95 transition">
+        🎉 Pop
+      </button>
+      <button id="musicPillBtn" onclick="toggleAudioMusic()" class="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-pink-500 text-white text-[11px] sm:text-xs font-bold shadow-md hover:bg-pink-600 active:scale-95 transition">
+        <span id="musicPillIcon">🎵</span>
+        <span id="musicPillLabel">Music: Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Interactive Multi-Screen Card Stage -->
+  <main class="relative z-20 flex-1 flex items-center justify-center w-full max-w-xl mx-auto px-3 sm:px-4 py-2 sm:py-3">
+
+    <!-- ==================== SCREEN 1: 3D SEALED ENVELOPE COVER ==================== -->
+    <section id="screen-1" class="screen active w-full flex-col items-center text-center">
+      <div class="card-surface rounded-[28px] sm:rounded-[32px] p-5 sm:p-10 w-full">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-100 text-pink-600 text-[11px] sm:text-xs font-bold mb-4 sm:mb-5">
+          <span>💌 A Special Delivery for Ajar ✨</span>
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 leading-tight mb-2">
+          You Have a Birthday Surprise!
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 mb-6 sm:mb-8">
+          8th December ka sab se pyara paigham sirf <span class="font-bold text-pink-600">Aap</span> ke liye...
+        </p>
+
+        <!-- Interactive 3D Envelope -->
+        <div id="birthdayEnvelope" class="envelope-wrapper mb-6 sm:mb-8" onclick="openEnvelopeSurprise()">
+          <div class="envelope-body">
+            <div class="envelope-letter-peek">
+              <p class="font-handwriting text-2xl text-pink-600 font-bold">Happy Birthday Ajar! 🎂</p>
+              <p class="text-[11px] text-slate-500 mt-1">Aaj Aap ka din hai meri jaan ❤️</p>
+            </div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+          </div>
+          <div class="wax-seal">
+            <span>8 Dec</span>
+            <span class="text-sm">❤️</span>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm font-bold text-pink-600 animate-bounce">
+          👆 Tap the envelope to open your birthday surprise!
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: HAPPY BIRTHDAY AJAR & WISHES CAROUSEL ==================== -->
+    <section id="screen-2" class="screen w-full flex-col items-center text-center">
+      <div class="card-surface rounded-[28px] sm:rounded-[32px] p-5 sm:p-9 w-full">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[11px] sm:text-xs font-bold mb-3">
+          <span>👑 8th December — The Best Day of the Year</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-pink-600 leading-tight mb-1">
+          Happy Birthday Ajar! 🎉
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 mb-4 sm:mb-5">
+          Meri pyari begum, aaj har dua aur har khushi sirf Aap ke naam ✨
+        </p>
+
+        <!-- Interactive Wish Card Carousel -->
+        <div id="wishCardBox" class="wish-carousel-card mb-5">
+          <div class="text-3xl mb-2" id="wishEmoji">💖</div>
+          <p id="wishMainText" class="text-sm sm:text-lg font-semibold text-slate-800 leading-relaxed mb-2">
+            "Aap ki muskurahat meri har khushi ki wajah hai. Janamdin bohot bohot mubarak ho meri pyari Ajar!"
+          </p>
+          <span id="wishCounterTag" class="inline-block text-[11px] font-bold text-pink-500 bg-pink-50 px-3 py-0.5 rounded-full">
+            Wish 1 of 12
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
+          <button onclick="showNextRomanticWish()" class="btn-pill-gold w-full sm:w-auto px-5 sm:px-6 py-3 sm:py-3.5 rounded-full font-display font-semibold text-sm sm:text-base">
+            Tap for Another Birthday Wish ✨
+          </button>
+
+          <button onclick="goToScreen(3)" class="btn-pill-pink w-full sm:w-auto px-5 sm:px-6 py-3 sm:py-3.5 rounded-full font-display font-semibold text-sm sm:text-base">
+            Light the Birthday Cake 🎂 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: INTERACTIVE 5-CANDLE BIRTHDAY CAKE ==================== -->
+    <section id="screen-3" class="screen w-full flex-col items-center text-center">
+      <div class="card-surface rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 w-full">
+        <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-pink-500">Make a Wish • 8th December</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-1 mb-1">
+          Ajar's Birthday Cake 🎂✨
+        </h2>
+        <p id="cakePromptText" class="text-xs sm:text-sm text-slate-600 mb-4 sm:mb-5">
+          Make a wish & tap each candle (or click <span class="font-bold text-pink-600">'Blow All Candles 🌬️'</span>) to blow them out!
+        </p>
+
+        <!-- 5-Candle Pastel Pink & Gold Cake -->
+        <div id="cakeStageArea" class="cake-container mb-5 sm:mb-6">
+          <div id="slicingKnife" class="slicing-knife">🔪</div>
+
+          <!-- Served Slice Popup Plate -->
+          <div class="served-slice-plate">
+            <div class="text-2xl">🍰💖</div>
+            <div class="text-[10px] font-bold text-pink-600">For Ajar!</div>
+          </div>
+
+          <!-- 5 Interactive Candles -->
+          <div class="candles-group">
+            <div class="candle-unit" onclick="blowCandleByIndex(1)"><div class="candle-wick"></div><div class="candle-flame" id="cflame-1"></div><div class="candle-smoke" id="csmoke-1"></div></div>
+            <div class="candle-unit" onclick="blowCandleByIndex(2)"><div class="candle-wick"></div><div class="candle-flame" id="cflame-2"></div><div class="candle-smoke" id="csmoke-2"></div></div>
+            <div class="candle-unit" onclick="blowCandleByIndex(3)"><div class="candle-wick"></div><div class="candle-flame" id="cflame-3"></div><div class="candle-smoke" id="csmoke-3"></div></div>
+            <div class="candle-unit" onclick="blowCandleByIndex(4)"><div class="candle-wick"></div><div class="candle-flame" id="cflame-4"></div><div class="candle-smoke" id="csmoke-4"></div></div>
+            <div class="candle-unit" onclick="blowCandleByIndex(5)"><div class="candle-wick"></div><div class="candle-flame" id="cflame-5"></div><div class="candle-smoke" id="csmoke-5"></div></div>
+          </div>
+
+          <!-- Top Tier -->
+          <div class="cake-layer-top">
+            <div class="cream-drip"></div>
+            <span class="font-handwriting text-2xl font-bold text-white drop-shadow mt-3">Ajar ❤️</span>
+          </div>
+
+          <!-- Bottom Tier -->
+          <div class="cake-layer-bottom">
+            <div class="cream-drip"></div>
+            <span class="text-xs font-bold tracking-widest uppercase text-white/95 mt-3">✨ 8 December ✨</span>
+          </div>
+
+          <!-- Gold Stand -->
+          <div class="cake-stand"></div>
+        </div>
+
+        <!-- Step Controls -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
+          <button id="blowAllBtn" onclick="blowAllFiveCandles()" class="btn-pill-pink w-full sm:w-auto px-7 py-3.5 rounded-full font-display font-semibold text-sm sm:text-base">
+            Blow All Candles 🌬️🕯️
+          </button>
+
+          <button id="sliceCakeBtn" onclick="sliceBirthdayCake()" class="hidden btn-pill-gold w-full sm:w-auto px-7 py-3.5 rounded-full font-display font-bold text-sm sm:text-base">
+            Cut Cake 🔪🍰
+          </button>
+
+          <button id="toGamesBtn" onclick="goToScreen(4)" class="hidden btn-pill-pink w-full sm:w-auto px-7 py-3.5 rounded-full font-display font-semibold text-sm sm:text-base">
+            Play Birthday Mini-Games 🎮 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: MINI-GAME 1 — POP THE BIRTHDAY BALLOONS ==================== -->
+    <section id="screen-4" class="screen w-full flex-col items-center text-center">
+      <div class="card-surface rounded-[28px] sm:rounded-[32px] p-4 sm:p-7 w-full">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-pink-500">Mini-Game 1 of 3</span>
+          <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold">
+            Popped: <span id="balloonPopCount">0</span> / 8 🎈
+          </span>
+        </div>
+
+        <h2 class="font-display text-xl sm:text-3xl font-bold text-slate-800 mb-1">
+          Pop the Birthday Balloons 🎈
+        </h2>
+        <p class="text-xs text-slate-500 mb-2.5 sm:mb-3">
+          Urte hue balloons par tap karein aur har balloon se ek pyara compliment payein!
+        </p>
+
+        <!-- Compliment Popup Strip -->
+        <div id="balloonComplimentStrip" class="min-h-[40px] flex items-center justify-center px-3 py-1.5 mb-2.5 sm:mb-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm font-bold">
+          ✨ Tap any balloon floating in the sky! ✨
+        </div>
+
+        <!-- Sky Play Arena -->
+        <div id="balloonSky" class="mb-3.5 sm:mb-4"></div>
+
+        <div class="flex items-center justify-between gap-2 sm:gap-3">
+          <button onclick="goToScreen(3)" class="px-3.5 sm:px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600 transition shrink-0">
+            ← Back
+          </button>
+          <button id="balloonUnlockBtn" onclick="handleBalloonNextClick()" class="px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-slate-200 text-slate-500 font-display font-semibold text-xs sm:text-sm transition truncate">
+            🔒 Pop 8 Balloons to Unlock
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: MINI-GAME 2 — MYSTERY GIFT BOX PICKER ==================== -->
+    <section id="screen-5" class="screen w-full flex-col items-center text-center">
+      <div class="card-surface rounded-[28px] sm:rounded-[32px] p-4 sm:p-7 w-full">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-pink-500">Mini-Game 2 of 3</span>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+            Unwrapped: <span id="giftUnwrapCount">0</span> / 6 🎁
+          </span>
+        </div>
+
+        <h2 class="font-display text-xl sm:text-3xl font-bold text-slate-800 mb-1">
+          Birthday Gift Box Picker 🎁
+        </h2>
+        <p class="text-xs text-slate-500 mb-3.5 sm:mb-4">
+          Kam az kam <span class="font-bold text-pink-600">3 mystery gift boxes</span> unwrap karein aur apne birthday treats dekhein!
+        </p>
+
+        <!-- 3x2 Gift Box Grid -->
+        <div id="giftGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-4 sm:mb-5"></div>
+
+        <div class="flex items-center justify-between gap-2 sm:gap-3">
+          <button onclick="goToScreen(4)" class="px-3.5 sm:px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600 transition shrink-0">
+            ← Back
+          </button>
+          <button id="giftUnlockBtn" onclick="handleGiftNextClick()" class="px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-slate-200 text-slate-500 font-display font-semibold text-xs sm:text-sm transition truncate">
+            🔒 Unwrap 3 Gifts to Unlock
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 6: MINI-GAME 3 — CATCH HEARTS & CUPCAKES ==================== -->
+    <section id="screen-6" class="screen w-full flex-col items-center text-center">
+      <div class="card-surface rounded-[28px] sm:rounded-[32px] p-4 sm:p-7 w-full">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-pink-500">Mini-Game 3 of 3</span>
+          <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold">
+            Score: <span id="catcherScoreDisplay">0</span> / 100 🧁
+          </span>
+        </div>
+
+        <h2 class="font-display text-xl sm:text-3xl font-bold text-slate-800 mb-1">
+          Catch the Hearts & Cupcakes 🧁
+        </h2>
+        <p class="text-xs text-slate-500 mb-2.5 sm:mb-3">
+          Basket ko move karein: <span class="font-bold text-pink-600">💖 🧁 ⭐</span> pakrein aur <span class="font-bold text-slate-700">⛈️</span> se bachein!
+        </p>
+
+        <canvas id="catcherCanvas" class="mb-3.5 sm:mb-4"></canvas>
+
+        <div class="flex items-center justify-between gap-2 sm:gap-3">
+          <button onclick="goToScreen(5)" class="px-3.5 sm:px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600 transition shrink-0">
+            ← Back
+          </button>
+          <button id="catcherUnlockBtn" onclick="handleCatcherNextClick()" class="px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-slate-200 text-slate-500 font-display font-semibold text-xs sm:text-sm transition truncate">
+            🔒 Reach 100 Pts to Unlock
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 7: DO YOU LOVE ARSAM? (PLAYFUL YES / NO SCREEN) ==================== -->
+    <section id="screen-7" class="screen w-full flex-col items-center text-center">
+      <div class="card-surface rounded-[28px] sm:rounded-[32px] p-5 sm:p-9 w-full">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-100 text-pink-600 text-[11px] sm:text-xs font-bold mb-3">
+          <span>💖 Ek Chota Sa Sawal • Ajar & Arsam 💖</span>
+        </div>
+
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 leading-tight mb-2">
+          Do You Love Arsam? 🥺❤️
+        </h2>
+        <p id="loveQuestionHint" class="text-xs sm:text-sm text-slate-500 mb-5">
+          Sach sach jawab dein meri pyari Begum Ajar! ✨
+        </p>
+
+        <!-- Playful Arena where No moves Up -> Down -> Left -> Right -> Disappears -->
+        <div id="loveChoiceArena" class="love-choice-arena mb-5">
+          <button id="yesLoveBtn" onclick="handleYesLoveClick()" class="btn-pill-pink px-7 sm:px-9 py-3.5 sm:py-4 rounded-full font-display font-bold text-base sm:text-lg shadow-lg">
+            Yes ❤️
+          </button>
+
+          <button id="noLoveBtn" onclick="handleNoLoveClick()" class="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-display font-semibold text-sm sm:text-base shadow">
+            No 🙈
+          </button>
+        </div>
+
+        <div class="flex items-center justify-start">
+          <button onclick="goToScreen(6)" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600 transition">
+            ← Back
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 8: HEARTFELT BIRTHDAY LETTER & FIREWORKS FINALE ==================== -->
+    <section id="screen-8" class="screen w-full flex-col items-center text-center">
+      <div class="card-surface rounded-[28px] sm:rounded-[32px] p-5 sm:p-9 w-full">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-500/25 border border-pink-400/40 text-pink-200 text-[11px] sm:text-xs font-bold mb-3">
+          <span>🎆 8th December • Grand Finale 🎆</span>
+        </div>
+
+        <h2 class="font-handwriting text-3xl sm:text-5xl font-bold text-pink-300 mb-3 sm:mb-4">
+          Dearest Ajar, Happy Birthday! ❤️
+        </h2>
+
+        <!-- Handwritten Glassmorphic Letter Card -->
+        <div class="bg-white/10 border border-pink-300/30 rounded-2xl p-4 sm:p-6 text-left mb-5 sm:mb-6 shadow-inner">
+          <p class="text-pink-50 text-sm sm:text-base leading-relaxed mb-3.5 sm:mb-4">
+            Meri Pyari Begum <span class="font-bold text-amber-300">Ajar</span>,
+          </p>
+          <p class="text-pink-100/95 text-xs sm:text-base leading-relaxed mb-3.5 sm:mb-4">
+            Aaj <span class="font-bold text-amber-300">8th December</span> hai — woh khoobsurat din jab duniya ko Aap jaisa pyara aur nek insan mila. Jab se Aap meri zindagi mein aayin hain, mera har din khushiyon aur sukoon se bhar gaya hai. Aap ki muskurahat meri sab se badi taaqat aur mera sab se pyara tohfa hai.
+          </p>
+          <p class="text-pink-100/95 text-xs sm:text-base leading-relaxed mb-4 sm:mb-5">
+            Meri Allah se hamesha yahi dua hai ke woh Aap ko lambi, sehat-mand aur kamyab zindagi ata farmaye, Aap ki har khwahish poori kare, aur hum dono ka pyar hamesha aise hi chamakta rahe.
+          </p>
+          <div class="pt-3 border-t border-pink-300/20 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] sm:text-xs text-pink-200/80">8th December Forever ✨</span>
+            <span class="font-handwriting text-2xl sm:text-3xl font-bold text-amber-300">
+              Forever Yours, Arsam ❤️
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
+          <button onclick="launchGrandFireworks()" class="btn-pill-gold w-full sm:w-auto px-6 py-3.5 rounded-full font-display font-bold text-sm">
+            Replay Fireworks 🎆
+          </button>
+          <button onclick="restartWholeCard()" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-pink-300/35 text-pink-100 font-display font-semibold text-sm transition">
+            Celebrate Again 🔄
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Friendly Custom Celebration Modal (Never uses alert()) -->
+  <div id="celebrationModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="bg-white rounded-[28px] p-6 sm:p-7 max-w-sm w-full text-center border-2 border-pink-200 shadow-2xl transform transition-all scale-95" id="modalCard">
+      <div class="text-5xl mb-3" id="modalIcon">🎉</div>
+      <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800 mb-2" id="modalHeading">Next Game Unlocked!</h3>
+      <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6" id="modalBody">Mubarak ho Ajar!</p>
+      <button onclick="closeCelebrationModal()" class="btn-pill-pink w-full py-3.5 rounded-full font-display font-bold text-sm">
+        Continue ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-20 text-center py-2.5 sm:py-3 px-4 text-[11px] opacity-75">
+    Crafted with ❤️ by <span class="font-bold">Arsam</span> for <span class="font-bold">Ajar</span> • 8th December
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. NON-STOP BIRTHDAY SONG (SYNTH MELODY LOOP + 'bithday.mp3' SUPPORT)
+       ========================================================================= */
+    const bgMusic = document.getElementById('bgMusic');
+    const musicPillBtn = document.getElementById('musicPillBtn');
+    const musicPillIcon = document.getElementById('musicPillIcon');
+    const musicPillLabel = document.getElementById('musicPillLabel');
+    let isMusicPlaying = false;
+    let audioCtx = null;
+    let birthdayLoopTimer = null;
+    let noteStepIdx = 0;
+
+    // Complete "Happy Birthday to You" melody notes [freqHz, durationBeats]
+    const happyBirthdayNotes = [
+      [261.63, 0.75], [261.63, 0.25], [293.66, 1.0], [261.63, 1.0], [349.23, 1.0], [329.63, 2.0],
+      [261.63, 0.75], [261.63, 0.25], [293.66, 1.0], [261.63, 1.0], [392.00, 1.0], [349.23, 2.0],
+      [261.63, 0.75], [261.63, 0.25], [523.25, 1.0], [440.00, 1.0], [349.23, 1.0], [329.63, 1.0], [293.66, 2.0],
+      [466.16, 0.75], [466.16, 0.25], [440.00, 1.0], [349.23, 1.0], [392.00, 1.0], [349.23, 2.5]
+    ];
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playBirthdayMelodyStep() {
+      if (!isMusicPlaying || !audioCtx) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const [freq, beats] = happyBirthdayNotes[noteStepIdx % happyBirthdayNotes.length];
+      noteStepIdx++;
+
+      const beatSeconds = 0.44;
+      const dur = beats * beatSeconds;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const subOsc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      subOsc.type = 'sine';
+      subOsc.frequency.setValueAtTime(freq * 0.5, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.95);
+
+      osc.connect(gain);
+      subOsc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      subOsc.start(now);
+      osc.stop(now + dur);
+      subOsc.stop(now + dur);
+
+      birthdayLoopTimer = setTimeout(playBirthdayMelodyStep, dur * 1000);
+    }
+
+    function startNonStopBirthdayLoop() {
+      if (birthdayLoopTimer) clearTimeout(birthdayLoopTimer);
+      if (!isMusicPlaying) return;
+      playBirthdayMelodyStep();
+    }
+
+    function stopNonStopBirthdayLoop() {
+      if (birthdayLoopTimer) {
+        clearTimeout(birthdayLoopTimer);
+        birthdayLoopTimer = null;
+      }
+    }
+
+    function playPopSound() {
+      try {
+        ensureAudioContext();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(380, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(820, audioCtx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.11);
+      } catch (e) {}
+    }
+
+    function playSparkleChime() {
+      try {
+        ensureAudioContext();
+        if (!audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          const start = audioCtx.currentTime + idx * 0.06;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.14, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + 0.3);
+        });
+      } catch (e) {}
+    }
+
+    function playBlowSwoosh() {
+      try {
+        ensureAudioContext();
+        if (!audioCtx) return;
+        const bufferSize = audioCtx.sampleRate * 0.25;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(450, audioCtx.currentTime);
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    function startBackgroundSong() {
+      ensureAudioContext();
+      isMusicPlaying = true;
+      musicPillIcon.textContent = '🎶';
+      musicPillLabel.textContent = 'Music: On';
+      startNonStopBirthdayLoop();
+
+      if (bgMusic) {
+        bgMusic.play().catch(() => {});
+      }
+    }
+
+    function toggleAudioMusic() {
+      ensureAudioContext();
+      if (isMusicPlaying) {
+        isMusicPlaying = false;
+        stopNonStopBirthdayLoop();
+        if (bgMusic) bgMusic.pause();
+        musicPillIcon.textContent = '🔇';
+        musicPillLabel.textContent = 'Music: Off';
+      } else {
+        startBackgroundSong();
+      }
+    }
+
+    /* =========================================================================
+       2. AMBIENT FLOATING HEARTS & GLOBAL CONFETTI / FIREWORKS ENGINE
+       ========================================================================= */
+    const ambientLayer = document.getElementById('ambientLayer');
+    const ambientSymbols = ['💖', '✨', '🌸', '🎀', '💕', '🎂'];
+    for (let i = 0; i < 20; i++) {
+      const span = document.createElement('span');
+      span.className = 'floating-heart';
+      span.textContent = ambientSymbols[i % ambientSymbols.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.fontSize = (14 + Math.random() * 14) + 'px';
+      span.style.animationDuration = (9 + Math.random() * 10) + 's';
+      span.style.animationDelay = (-Math.random() * 12) + 's';
+      ambientLayer.appendChild(span);
+    }
+
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let fxParticles = [];
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    const partyPalette = ['#ff4d8d', '#fbbf24', '#38bdf8', '#a855f7', '#fb7185', '#34d399', '#f472b6'];
+
+    function triggerConfettiBurst(x, y, count = 45) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.5 + Math.random() * 7.5;
+        fxParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.5,
+          gravity: 0.16,
+          size: 5 + Math.random() * 6,
+          color: partyPalette[Math.floor(Math.random() * partyPalette.length)],
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.012,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          isFirework: false
+        });
+      }
+    }
+
+    function launchSingleFirework(x, y) {
+      const color = partyPalette[Math.floor(Math.random() * partyPalette.length)];
+      for (let i = 0; i < 65; i++) {
+        const angle = (Math.PI * 2 * i) / 65 + (Math.random() - 0.5) * 0.12;
+        const speed = 2 + Math.random() * 6.5;
+        fxParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.08,
+          size: 3 + Math.random() * 2.5,
+          color,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.01,
+          rot: 0,
+          vRot: 0,
+          isFirework: true
+        });
+      }
+    }
+
+    let fireworksInterval = null;
+    function launchGrandFireworks() {
+      playSparkleChime();
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          launchSingleFirework(
+            fxCanvas.width * (0.2 + Math.random() * 0.6),
+            fxCanvas.height * (0.18 + Math.random() * 0.35)
+          );
+        }, i * 320);
+      }
+    }
+
+    function animateFxLoop() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const p = fxParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.alpha -= p.decay;
+        p.rot += p.vRot;
+
+        if (p.alpha <= 0) {
+          fxParticles.splice(i, 1);
+          continue;
+        }
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.alpha);
+        fxCtx.fillStyle = p.color;
+        if (p.isFirework) {
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fxCtx.fill();
+        } else {
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate((p.rot * Math.PI) / 180);
+          fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        }
+        fxCtx.restore();
+      }
+      requestAnimationFrame(animateFxLoop);
+    }
+
+    /* =========================================================================
+       3. MULTI-SCREEN NAVIGATION & MODAL SYSTEM (8 SCREENS)
+       ========================================================================= */
+    let currentScreen = 1;
+    const totalScreens = 8;
+    const navDots = document.getElementById('navDots');
+    const stepCounterPill = document.getElementById('stepCounterPill');
+
+    for (let i = 1; i <= totalScreens; i++) {
+      const dot = document.createElement('button');
+      dot.className = `h-2 rounded-full transition-all duration-300 ${i === 1 ? 'w-6 bg-pink-500' : 'w-2 bg-pink-300/60'}`;
+      dot.onclick = () => goToScreen(i);
+      navDots.appendChild(dot);
+    }
+
+    function goToScreen(num) {
+      if (num < 1 || num > totalScreens) return;
+      playPopSound();
+
+      // Stop background screen loops when leaving (non-stop birthday song keeps playing)
+      stopBalloonSpawner();
+      stopCatcherLoop();
+      if (fireworksInterval) {
+        clearInterval(fireworksInterval);
+        fireworksInterval = null;
+      }
+
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`screen-${num}`);
+      if (target) target.classList.add('active');
+
+      currentScreen = num;
+      stepCounterPill.textContent = `${num} / ${totalScreens}`;
+
+      // Toggle Night Sky Finale Mode on Screen 8
+      if (num === 8) {
+        document.body.classList.add('finale-mode');
+      } else {
+        document.body.classList.remove('finale-mode');
+      }
+
+      // Update Progress Dots
+      Array.from(navDots.children).forEach((dot, idx) => {
+        if (idx + 1 === num) {
+          dot.className = 'w-6 h-2 rounded-full bg-pink-500 transition-all duration-300';
+        } else if (idx + 1 < num) {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400 transition-all duration-300';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-pink-300/60 transition-all duration-300';
+        }
+      });
+
+      // Screen-specific hooks
+      if (num === 4) startBalloonSpawner();
+      if (num === 6) startCatcherGame();
+      if (num === 7) resetLoveQuestionScreen();
+      if (num === 8) {
+        launchGrandFireworks();
+        fireworksInterval = setInterval(() => {
+          launchSingleFirework(
+            fxCanvas.width * (0.15 + Math.random() * 0.7),
+            fxCanvas.height * (0.15 + Math.random() * 0.4)
+          );
+        }, 1600);
+      }
+    }
+
+    const celebrationModal = document.getElementById('celebrationModal');
+    const modalCard = document.getElementById('modalCard');
+
+    function showCelebrationModal(icon, heading, body) {
+      playSparkleChime();
+      document.getElementById('modalIcon').textContent = icon;
+      document.getElementById('modalHeading').textContent = heading;
+      document.getElementById('modalBody').textContent = body;
+      celebrationModal.classList.remove('hidden');
+      celebrationModal.classList.add('flex');
+      setTimeout(() => {
+        modalCard.classList.remove('scale-95');
+        modalCard.classList.add('scale-100');
+      }, 20);
+      triggerConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.4, 50);
+    }
+
+    function closeCelebrationModal() {
+      playPopSound();
+      modalCard.classList.remove('scale-100');
+      modalCard.classList.add('scale-95');
+      setTimeout(() => {
+        celebrationModal.classList.add('hidden');
+        celebrationModal.classList.remove('flex');
+      }, 150);
+    }
+
+    /* =========================================================================
+       4. SCREEN 1: ENVELOPE OPENING FLOW
+       ========================================================================= */
+    let envelopeOpened = false;
+    function openEnvelopeSurprise() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      startBackgroundSong();
+      playSparkleChime();
+
+      const env = document.getElementById('birthdayEnvelope');
+      env.classList.add('opened');
+      const rect = env.getBoundingClientRect();
+      triggerConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 75);
+
+      setTimeout(() => {
+        goToScreen(2);
+      }, 1050);
+    }
+
+    /* =========================================================================
+       5. SCREEN 2: INTERACTIVE ROMANTIC WISHES CAROUSEL (12 WISHES)
+       ========================================================================= */
+    const ajarBirthdayWishes = [
+      { emoji: '💖', text: '"Aap ki muskurahat meri har khushi ki wajah hai. Janamdin bohot bohot mubarak ho meri pyari Ajar!"' },
+      { emoji: '🤲', text: '"Allah Aap ko hamesha khush, sehat-mand aur salamat rakhe, aur Aap ki har jaiz dua qubool farmaye. Ameen!"' },
+      { emoji: '👑', text: '"8th December mere liye is liye sab se khaas hai kyun ke aaj mere dil ki malika is duniya mein aayin."' },
+      { emoji: '🌹', text: '"Aap jaisi shareek-e-hayat milna meri zindagi ki sab se khoobsurat ne’mat hai, Ajar."' },
+      { emoji: '✨', text: '"Meri dua hai ke Aap ke chehre ki yeh noorani muskurahat kabhi kam na ho. Hamesha chamakti rahein!"' },
+      { emoji: '🎂', text: '"Aaj ke din Aap ki har choti badi khwahish poori ho — kyun ke Aap duniya ki har khushi deserve karti hain."' },
+      { emoji: '💕', text: '"Jab se Aap meri zindagi mein aayin hain, mera ghar aur mera dil dono jannat ban gaye hain."' },
+      { emoji: '🌟', text: '"Aap sirf meri begum nahi, meri sab se achi dost, mera sukoon aur meri poori duniya hain."' },
+      { emoji: '🎀', text: '"8th December mere liye har saal sab se khubsurat din hota hai, kyun ke is din meri zindagi ki sab se pyari khushi is duniya mein aayin."' },
+      { emoji: '💐', text: '"Aap ki baatein, Aap ka khayal aur Aap ki mohabbat meri zindagi ka sab se pyara sarmaya hai."' },
+      { emoji: '🕯️', text: '"Mera wada hai ke har kadam par Aap ka saath dunga aur Aap ko hamesha khush rakhunga, meri jaan."' },
+      { emoji: '❤️', text: '"Happy Birthday once again meri pyari Begum Ajar! Forever & always yours — Arsam."' }
+    ];
+
+    let currentWishIdx = 0;
+    function showNextRomanticWish() {
+      playPopSound();
+      currentWishIdx = (currentWishIdx + 1) % ajarBirthdayWishes.length;
+      const item = ajarBirthdayWishes[currentWishIdx];
+
+      const box = document.getElementById('wishCardBox');
+      box.classList.remove('wish-pop-anim');
+      void box.offsetWidth;
+      box.classList.add('wish-pop-anim');
+
+      document.getElementById('wishEmoji').textContent = item.emoji;
+      document.getElementById('wishMainText').textContent = item.text;
+      document.getElementById('wishCounterTag').textContent = `Wish ${currentWishIdx + 1} of ${ajarBirthdayWishes.length}`;
+
+      const rect = box.getBoundingClientRect();
+      triggerConfettiBurst(rect.left + rect.width / 2, rect.top + 30, 24);
+    }
+
+    /* =========================================================================
+       6. SCREEN 3: 5-CANDLE BIRTHDAY CAKE (BLOW CANDLES & SLICE CAKE)
+       ========================================================================= */
+    const blownSet = new Set();
+    let isCakeSliced = false;
+
+    function blowCandleByIndex(idx) {
+      if (blownSet.has(idx)) return;
+      blownSet.add(idx);
+      playBlowSwoosh();
+
+      const flame = document.getElementById(`cflame-${idx}`);
+      const smoke = document.getElementById(`csmoke-${idx}`);
+      if (flame) flame.classList.add('out');
+      if (smoke) smoke.classList.add('puff');
+
+      const rect = flame.getBoundingClientRect();
+      triggerConfettiBurst(rect.left, rect.top, 14);
+
+      const left = 5 - blownSet.size;
+      if (left > 0) {
+        document.getElementById('cakePromptText').innerHTML =
+          `Pyara! Ab sirf <span class="font-bold text-pink-600">${left}</span> candle${left > 1 ? 's' : ''} baqi hain — unhein bhi tap karein! 🕯️`;
+      } else {
+        onAllCandlesExtinguished();
+      }
+    }
+
+    function blowAllFiveCandles() {
+      for (let i = 1; i <= 5; i++) {
+        blowCandleByIndex(i);
+      }
+    }
+
+    function onAllCandlesExtinguished() {
+      playSparkleChime();
+      document.getElementById('cakePromptText').innerHTML =
+        '🎉 <span class="font-bold text-pink-600">Yay! Wish made!</span> Now slice the cake 🔪🍰';
+      document.getElementById('blowAllBtn').classList.add('hidden');
+      document.getElementById('sliceCakeBtn').classList.remove('hidden');
+      triggerConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.4, 55);
+    }
+
+    function sliceBirthdayCake() {
+      if (isCakeSliced) return;
+      isCakeSliced = true;
+      playSparkleChime();
+
+      const knife = document.getElementById('slicingKnife');
+      knife.classList.add('cut-action');
+
+      setTimeout(() => {
+        document.getElementById('cakeStageArea').classList.add('cake-sliced');
+        document.getElementById('cakePromptText').innerHTML =
+          '🍰 <span class="font-bold text-pink-600">Happy Birthday Ajar!</span> First slice Aap ke liye! 💖';
+        document.getElementById('sliceCakeBtn').classList.add('hidden');
+        document.getElementById('toGamesBtn').classList.remove('hidden');
+        triggerConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.45, 70);
+      }, 420);
+    }
+
+    /* =========================================================================
+       7. SCREEN 4: MINI-GAME 1 — POP THE BIRTHDAY BALLOONS
+       ========================================================================= */
+    const balloonSky = document.getElementById('balloonSky');
+    const balloonPopCountEl = document.getElementById('balloonPopCount');
+    const balloonComplimentStrip = document.getElementById('balloonComplimentStrip');
+    const balloonUnlockBtn = document.getElementById('balloonUnlockBtn');
+    let balloonSpawnInterval = null;
+    let balloonsPopped = 0;
+
+    const balloonCompliments = [
+      'Aap sab se pyari hain ❤️',
+      'My Favorite Person ✨',
+      '8 Dec Queen 👑',
+      'Meri Duniya Ki Roshni 🌟',
+      'Sab Se Khoobsurat Muskurahat 😊',
+      'Meri Pyari Begum Ajar 💖',
+      'Allah Aap Ko Hamesha Khush Rakhe 🤲',
+      'Forever My Soulmate 💕'
+    ];
+
+    const balloonColors = [
+      'radial-gradient(circle at 30% 30%, #ff85b3, #e11d48)',
+      'radial-gradient(circle at 30% 30%, #fde047, #f59e0b)',
+      'radial-gradient(circle at 30% 30%, #c084fc, #7e22ce)',
+      'radial-gradient(circle at 30% 30%, #38bdf8, #0284c7)',
+      'radial-gradient(circle at 30% 30%, #fb7185, #be123c)'
+    ];
+
+    function spawnSkyBalloon() {
+      const b = document.createElement('div');
+      b.className = 'sky-balloon';
+      const maxLeft = Math.max(20, (balloonSky.clientWidth || 300) - 70);
+      b.style.left = Math.floor(10 + Math.random() * maxLeft) + 'px';
+      b.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+      const duration = 4 + Math.random() * 2.2;
+      b.style.animationDuration = duration + 's';
+      b.textContent = ['💖', '🎈', '✨', '🌸'][Math.floor(Math.random() * 4)];
+
+      const popFn = (e) => {
+        e.stopPropagation();
+        if (b.dataset.done) return;
+        b.dataset.done = '1';
+        playPopSound();
+
+        const rect = b.getBoundingClientRect();
+        triggerConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+
+        const compliment = balloonCompliments[balloonsPopped % balloonCompliments.length];
+        balloonsPopped++;
+        balloonPopCountEl.textContent = balloonsPopped;
+        balloonComplimentStrip.textContent = `🎉 ${compliment}`;
+        b.remove();
+
+        if (balloonsPopped === 8) {
+          balloonUnlockBtn.className = 'btn-pill-pink px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-display font-semibold text-xs sm:text-sm';
+          balloonUnlockBtn.textContent = 'Next Game: Gift Picker 🎁 →';
+          showCelebrationModal(
+            '🎈🎉',
+            'Next Game Unlocked!',
+            'Wah Ajar! Aap ne 8 balloons pop kar ke saare pyare compliments jeet liye hain!'
+          );
+        }
+      };
+
+      b.addEventListener('click', popFn);
+      b.addEventListener('touchstart', popFn, { passive: true });
+      balloonSky.appendChild(b);
+
+      setTimeout(() => {
+        if (b.parentNode) b.remove();
+      }, duration * 1000);
+    }
+
+    function startBalloonSpawner() {
+      stopBalloonSpawner();
+      spawnSkyBalloon();
+      balloonSpawnInterval = setInterval(spawnSkyBalloon, 850);
+    }
+
+    function stopBalloonSpawner() {
+      if (balloonSpawnInterval) {
+        clearInterval(balloonSpawnInterval);
+        balloonSpawnInterval = null;
+      }
+    }
+
+    function handleBalloonNextClick() {
+      if (balloonsPopped < 8) {
+        showCelebrationModal(
+          '🎈✨',
+          'Thora Sa Aur!',
+          `Abhi Aap ne ${balloonsPopped} balloons pop kiye hain. Next game kholne ke liye 8 balloons pop karein!`
+        );
+        return;
+      }
+      goToScreen(5);
+    }
+
+    /* =========================================================================
+       8. SCREEN 5: MINI-GAME 2 — BIRTHDAY GIFT BOX PICKER (3x2 GRID)
+       ========================================================================= */
+    const mysteryGifts = [
+      { title: 'Candlelight Dinner Date 🕯️', desc: 'Aap ki pasandida jagah par romantic dinner!' },
+      { title: 'Unlimited Shopping Treat 🛍️', desc: 'Jo Aap ko pasand aaye, woh sab Aap ka!' },
+      { title: 'Late Night Ice Cream & Drive 🍦', desc: 'Long drive, thandi hawa aur ice cream!' },
+      { title: 'Aap ki Har Khwahish Poori ✨', desc: 'Aaj Aap jo hukm karein gi woh poora hoga!' },
+      { title: 'Surprise Jewelry Box 💍', desc: 'Ek pyara sa tohfa meri pyari begum ke liye!' },
+      { title: 'Queen for the Whole Day 👑', desc: 'Aaj poora din sirf Aap ka aaram aur pampering!' }
+    ];
+
+    const giftGrid = document.getElementById('giftGrid');
+    const giftUnwrapCountEl = document.getElementById('giftUnwrapCount');
+    const giftUnlockBtn = document.getElementById('giftUnlockBtn');
+    let unwrappedGiftsCount = 0;
+
+    mysteryGifts.forEach((gift, idx) => {
+      const tile = document.createElement('div');
+      tile.className = 'gift-box-tile';
+      tile.innerHTML = `
+        <div class="text-3xl sm:text-4xl mb-1">🎁</div>
+        <div class="text-xs font-bold text-pink-600">Gift Box #${idx + 1}</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">Tap to Unwrap</div>
+      `;
+
+      tile.addEventListener('click', () => {
+        if (tile.classList.contains('unwrapped')) return;
+        playSparkleChime();
+        tile.classList.add('shaking');
+
+        setTimeout(() => {
+          tile.classList.remove('shaking');
+          tile.classList.add('unwrapped');
+          tile.innerHTML = `
+            <div class="text-[11px] sm:text-xs font-extrabold text-amber-700 leading-snug mb-1">${gift.title}</div>
+            <div class="text-[10px] text-slate-600 leading-tight">${gift.desc}</div>
+          `;
+
+          const rect = tile.getBoundingClientRect();
+          triggerConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+
+          unwrappedGiftsCount++;
+          giftUnwrapCountEl.textContent = unwrappedGiftsCount;
+
+          if (unwrappedGiftsCount === 3) {
+            giftUnlockBtn.className = 'btn-pill-pink px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-display font-semibold text-xs sm:text-sm';
+            giftUnlockBtn.textContent = 'Next Game: Cupcake Catcher 🧁 →';
+            showCelebrationModal(
+              '🎁✨',
+              '3 Gifts Unwrapped!',
+              'Mubarak ho Begum! Yeh saare birthday vouchers Aap ke hue! Aap baqi boxes bhi khol sakti hain ya aglay game par ja sakti hain.'
+            );
+          }
+        }, 320);
+      });
+
+      giftGrid.appendChild(tile);
+    });
+
+    function handleGiftNextClick() {
+      if (unwrappedGiftsCount < 3) {
+        showCelebrationModal(
+          '🎁💖',
+          'Kam Az Kam 3 Gifts Kholein!',
+          `Abhi Aap ne ${unwrappedGiftsCount} gift box khola hai. Next game kholne ke liye kam az kam 3 boxes unwrap karein!`
+        );
+        return;
+      }
+      goToScreen(6);
+    }
+
+    /* =========================================================================
+       9. SCREEN 6: MINI-GAME 3 — CATCH THE HEARTS & CUPCAKES (60FPS CANVAS)
+       ========================================================================= */
+    const catcherCanvas = document.getElementById('catcherCanvas');
+    const cCtx = catcherCanvas.getContext('2d');
+    const catcherScoreDisplay = document.getElementById('catcherScoreDisplay');
+    const catcherUnlockBtn = document.getElementById('catcherUnlockBtn');
+
+    let catcherRaf = null;
+    let catcherScore = 0;
+    let catcherWon = false;
+    let basketPosX = 160;
+    let drops = [];
+    let lastDropSpawn = 0;
+
+    function resizeCatcherCanvas() {
+      const rect = catcherCanvas.getBoundingClientRect();
+      if (rect.width > 0) {
+        catcherCanvas.width = rect.width;
+        catcherCanvas.height = rect.height || 310;
+        basketPosX = catcherCanvas.width / 2;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentScreen === 6) resizeCatcherCanvas();
+    });
+
+    function setBasketFromClientX(clientX) {
+      const rect = catcherCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      basketPosX = Math.max(36, Math.min(catcherCanvas.width - 36, x));
+    }
+
+    catcherCanvas.addEventListener('mousemove', e => setBasketFromClientX(e.clientX));
+    catcherCanvas.addEventListener('touchmove', e => {
+      if (e.touches.length > 0) setBasketFromClientX(e.touches[0].clientX);
+    }, { passive: true });
+    catcherCanvas.addEventListener('touchstart', e => {
+      if (e.touches.length > 0) setBasketFromClientX(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener('keydown', e => {
+      if (currentScreen !== 6) return;
+      if (e.key === 'ArrowLeft') basketPosX = Math.max(36, basketPosX - 28);
+      if (e.key === 'ArrowRight') basketPosX = Math.min(catcherCanvas.width - 36, basketPosX + 28);
+    });
+
+    const dropTypes = [
+      { icon: '💖', pts: 10, bad: false },
+      { icon: '🧁', pts: 15, bad: false },
+      { icon: '⭐', pts: 20, bad: false },
+      { icon: '⛈️', pts: -10, bad: true }
+    ];
+
+    function startCatcherGame() {
+      stopCatcherLoop();
+      resizeCatcherCanvas();
+      drops = [];
+      lastDropSpawn = performance.now();
+
+      function frame(now) {
+        cCtx.clearRect(0, 0, catcherCanvas.width, catcherCanvas.height);
+
+        if (now - lastDropSpawn > 580) {
+          const item = dropTypes[Math.floor(Math.random() * dropTypes.length)];
+          drops.push({
+            x: 26 + Math.random() * (catcherCanvas.width - 52),
+            y: -25,
+            speed: 2.8 + Math.random() * 2.1,
+            icon: item.icon,
+            pts: item.pts,
+            bad: item.bad
+          });
+          lastDropSpawn = now;
+        }
+
+        // Draw Cute Gift Basket
+        const basketY = catcherCanvas.height - 40;
+        cCtx.save();
+        cCtx.font = '42px serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText('🧺', basketPosX, basketY + 12);
+        cCtx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
+        cCtx.fillStyle = '#be185d';
+        cCtx.fillText('Ajar 💖', basketPosX, basketY + 28);
+        cCtx.restore();
+
+        // Update & Render Falling Treats
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i];
+          d.y += d.speed;
+
+          cCtx.font = '28px serif';
+          cCtx.textAlign = 'center';
+          cCtx.fillText(d.icon, d.x, d.y);
+
+          // Collision check
+          if (Math.abs(d.x - basketPosX) < 40 && Math.abs(d.y - basketY) < 28) {
+            catcherScore = Math.max(0, catcherScore + d.pts);
+            catcherScoreDisplay.textContent = catcherScore;
+            const rect = catcherCanvas.getBoundingClientRect();
+
+            if (d.bad) {
+              playBlowSwoosh();
+            } else {
+              playPopSound();
+              triggerConfettiBurst(rect.left + d.x, rect.top + d.y, 12);
+            }
+
+            drops.splice(i, 1);
+
+            if (catcherScore >= 100 && !catcherWon) {
+              catcherWon = true;
+              catcherUnlockBtn.className = 'btn-pill-pink px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-display font-semibold text-xs sm:text-sm';
+              catcherUnlockBtn.textContent = 'Next: Special Question 💖 →';
+              showCelebrationModal(
+                '🏆🧁',
+                '100 Points Victory!',
+                'MashaAllah Ajar! Aap ne 100 points bana liye hain! Ab ek chota sa pyara sawal Aap ka intezar kar raha hai!'
+              );
+            }
+            continue;
+          }
+
+          if (d.y > catcherCanvas.height + 30) {
+            drops.splice(i, 1);
+          }
+        }
+
+        catcherRaf = requestAnimationFrame(frame);
+      }
+      catcherRaf = requestAnimationFrame(frame);
+    }
+
+    function stopCatcherLoop() {
+      if (catcherRaf) {
+        cancelAnimationFrame(catcherRaf);
+        catcherRaf = null;
+      }
+    }
+
+    function handleCatcherNextClick() {
+      if (catcherScore < 100) {
+        showCelebrationModal(
+          '🧁💖',
+          '100 Points Poore Karein!',
+          `Abhi Aap ka score ${catcherScore} hai. Agli screen kholne ke liye 100 points jama karein!`
+        );
+        return;
+      }
+      goToScreen(7);
+    }
+
+    /* =========================================================================
+       10. SCREEN 7: DO YOU LOVE ARSAM? (UP -> DOWN -> LEFT -> RIGHT -> VANISH)
+       ========================================================================= */
+    let noClickCount = 0;
+    const noLoveBtn = document.getElementById('noLoveBtn');
+    const yesLoveBtn = document.getElementById('yesLoveBtn');
+    const loveQuestionHint = document.getElementById('loveQuestionHint');
+
+    function resetLoveQuestionScreen() {
+      noClickCount = 0;
+      noLoveBtn.style.display = 'inline-flex';
+      noLoveBtn.style.opacity = '1';
+      noLoveBtn.style.transform = 'translate(0px, 0px)';
+      yesLoveBtn.style.transform = 'scale(1)';
+      loveQuestionHint.textContent = 'Sach sach jawab dein meri pyari Begum Ajar! ✨';
+    }
+
+    function handleNoLoveClick() {
+      playPopSound();
+      noClickCount++;
+
+      // Responsive movement distances so button stays cleanly inside mobile screens
+      const isSmallScreen = window.innerWidth < 420;
+      const moveX = isSmallScreen ? 42 : 75;
+      const moveY = isSmallScreen ? 56 : 68;
+
+      if (noClickCount === 1) {
+        // 1st click: Move UP
+        noLoveBtn.style.transform = `translate(0px, -${moveY}px)`;
+        yesLoveBtn.style.transform = 'scale(1.08)';
+        loveQuestionHint.textContent = 'Arre! "No" upar bhaag gaya 😜 Dobara soch lein Begum!';
+      } else if (noClickCount === 2) {
+        // 2nd click: Move DOWN
+        noLoveBtn.style.transform = `translate(0px, ${moveY}px)`;
+        yesLoveBtn.style.transform = 'scale(1.16)';
+        loveQuestionHint.textContent = 'Dekhein ab neechay chala gaya 🙈 "Yes" par click karein na!';
+      } else if (noClickCount === 3) {
+        // 3rd click: Move LEFT
+        noLoveBtn.style.transform = `translate(-${moveX}px, 0px)`;
+        yesLoveBtn.style.transform = 'scale(1.24)';
+        loveQuestionHint.textContent = 'Left side par chhup gaya! Aap ko pata hai jawab "Yes" hi hai ❤️';
+      } else if (noClickCount === 4) {
+        // 4th click: Move RIGHT
+        noLoveBtn.style.transform = `translate(${moveX}px, 0px)`;
+        yesLoveBtn.style.transform = 'scale(1.32)';
+        loveQuestionHint.textContent = 'Aakhri mauka! Ab right par aa gaya hai 😉';
+      } else {
+        // 5th click: Disappear completely, leaving ONLY "Yes"
+        noLoveBtn.style.opacity = '0';
+        noLoveBtn.style.transform = 'scale(0)';
+        yesLoveBtn.style.transform = 'scale(1.42)';
+        loveQuestionHint.textContent = 'Lo ji! "No" ka option hi khatam ho gaya — ab sirf "Yes ❤️" hi bacha hai! 😍';
+        setTimeout(() => {
+          noLoveBtn.style.display = 'none';
+        }, 280);
+      }
+    }
+
+    function handleYesLoveClick() {
+      playSparkleChime();
+      triggerConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.45, 80);
+      setTimeout(() => {
+        goToScreen(8);
+      }, 450);
+    }
+
+    /* =========================================================================
+       11. CELEBRATE AGAIN RESET
+       ========================================================================= */
+    function restartWholeCard() {
+      envelopeOpened = false;
+      document.getElementById('birthdayEnvelope').classList.remove('opened');
+      resetLoveQuestionScreen();
+      goToScreen(1);
+    }
+
+    window.onload = function () {
+      animateFxLoop();
+    };
+  </script>
+</body>
+</html>
